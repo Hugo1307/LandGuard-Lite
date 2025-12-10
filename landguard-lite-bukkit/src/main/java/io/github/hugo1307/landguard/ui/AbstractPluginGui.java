@@ -21,7 +21,7 @@ public abstract class AbstractPluginGui {
     protected Runnable onCloseCallback;
     protected Window window;
 
-    public AbstractPluginGui(String title, String permission, Player player, GuiManager guiManager, LanguageTranslationService translationService) {
+    protected AbstractPluginGui(String title, String permission, Player player, GuiManager guiManager, LanguageTranslationService translationService) {
         this.title = title;
         this.permission = permission;
         this.player = player;

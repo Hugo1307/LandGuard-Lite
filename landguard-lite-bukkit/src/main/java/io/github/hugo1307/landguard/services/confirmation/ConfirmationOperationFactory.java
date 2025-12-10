@@ -1,10 +1,13 @@
 package io.github.hugo1307.landguard.services.confirmation;
 
 import io.github.hugo1307.landguard.data.domain.Land;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * Factory class for creating confirmation operations.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ConfirmationOperationFactory {
 
     /**

@@ -8,6 +8,6 @@ import java.util.UUID;
 @Singleton
 public class ConfirmationContainer extends AbstractContainer<UUID, ConfirmOperation> {
     public ConfirmationContainer() {
-        super(1000 * 60 * 5);
+        super(1000 * 60 * 5L);
     }
 }

@@ -1,5 +1,7 @@
 package io.github.hugo1307.landguard.utils;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.bukkit.block.data.AnaloguePowerable;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Powerable;
@@ -7,7 +9,8 @@ import org.bukkit.block.data.type.*;
 
 import java.util.Set;
 
-public class BlockUtil {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class BlockUtil {
 
     public static boolean isBlockInteractable(BlockData blockData) {
         Set<Class<? extends BlockData>> interactableBlockTypes = Set.of(Door.class, TrapDoor.class,

@@ -11,7 +11,7 @@ public abstract class AbstractContainer<K, V> implements LocalDataContainer<K, V
     private final Map<K, Long> expiration;
     private final long expirationTime;
 
-    public AbstractContainer(long expirationTime) {
+    protected AbstractContainer(long expirationTime) {
         this.entities = new HashMap<>();
         this.expiration = new HashMap<>();
         this.expirationTime = expirationTime;
