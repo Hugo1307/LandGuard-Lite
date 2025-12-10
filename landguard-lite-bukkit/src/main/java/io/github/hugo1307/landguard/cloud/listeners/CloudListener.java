@@ -32,7 +32,17 @@ public class CloudListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onLandCreated(LandCreatedEvent event) {
-
+        mineSphereSDK.buildServer().createTerrain(event.getCreatedLand().toTerrain())
+                .executeAsync().thenAccept(terrain -> {
+                    event.getCreatedLand().setCloudId(terrain.getId());
+                    landService.updateLand(event.getCreatedLand());
+                    // Schedule the terrain blocks update after creation
+                    updatedLandsStore.putInstant(event.getCreatedLand().getId());
+                })
+                .exceptionally(ex -> {
+                    logger.warning("Unable to create land in the MineSphere Cloud. Cause: " + ex.getMessage());
+                    return null;
+                });
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
