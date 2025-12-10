@@ -1,0 +1,14 @@
+name: LandGuard-Lite
+version: '${project.version}'
+main: io.github.hugo1307.landguard.LandGuardLite
+api-version: '1.16'
+load: STARTUP
+softdepend: [Vault]
+author: Hugo1307
+libraries:
+  - org.flywaydb:flyway-core:11.10.5
+  - org.flywaydb:flyway-mysql:11.10.5
+  - org.flywaydb:flyway-database-postgresql:11.10.5
+commands:
+  lg:
+    description: Plugin's main command.

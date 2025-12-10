@@ -1,0 +1,426 @@
+commands:
+  success:
+    configReloaded: "La configurazione è stata ricaricata con successo."
+    clickToSuggestCommand: "Clicca per aggiungere il comando alla chat."
+  failure:
+    playerOnly: "Questo comando può essere eseguito solo da un giocatore."
+    invalidArguments: "Sono stati forniti argomenti non corretti - §e{0} §7alla posizione §e{1}§7."
+    noPermission: "Non hai il permesso per eseguire questo comando."
+    playerNotFound: "Il giocatore specificato non è stato trovato."
+    landNotFound: "Il terreno {0} non è stato trovato."
+    clickToSuggestCommand: "Clicca per suggerire il comando."
+    notEnoughMoney: "Non hai abbastanza soldi. Hai bisogno di {0} per eseguire questa operazione."
+    forbiddenOperation: "Non ti è permesso farlo."
+    unknownError: "Si è verificato un errore durante l'elaborazione dell'operazione. Riprova..."
+    noLandsFound: "Nessuna terra trovata."
+
+  landCreation:
+    success:
+      started: "Processo di creazione terreno avviato! Usa lo strumento §aLand Creation Tool §7per impostare le posizioni minima e massima del terreno."
+      confirmed: "Creazione del terreno confermata con successo."
+      description: "Crea un nuovo terreno."
+    failure:
+      twoPositionsRequired: "Sono necessarie due posizioni per completare la creazione del terreno. Segna entrambe le posizioni."
+      intersectsExistingLand: "Il terreno che stai cercando di creare si sovrappone a un terreno esistente."
+      maxLandsReached: "Hai raggiunto il numero massimo di terreni che puoi possedere."
+      areaExceedsLimits: "L'area del terreno supera il limite massimo."
+      areaBelowLimits: "L'area del terreno è al di sotto del limite minimo."
+      notStarted: "Il processo di creazione del terreno non è ancora stato avviato."
+      positionsCleared: "Le posizioni del terreno sono state cancellate. Segnale di nuovo o annulla la creazione."
+
+  landCancel:
+    success:
+      canceled: "Creazione del terreno annullata con successo."
+      description: "Annulla la creazione di un nuovo terreno."
+
+  landDeletion:
+    success:
+      deleted: "Terreno {0} eliminato con successo."
+      description: "Elimina un terreno."
+      args:
+        landId: "L'ID del terreno che vuoi eliminare."
+    failure:
+      confirmationFailed: "Impossibile eliminare il terreno; conferma fallita."
+
+  landExpansion:
+    success:
+      expanded: "Il terreno {0} è stato espanso con successo di {1} riga/e verso {2}."
+      description: "Espandi un terreno."
+      args:
+        landId: "L'ID del terreno che vuoi espandere."
+        direction: "La direzione verso cui vuoi espandere."
+        rows: "Il numero di righe che vuoi aggiungere."
+    failure:
+      unknownDirection: "Impossibile espandere in direzione sconosciuta ({0})."
+      intersectsLand: "Impossibile espandere; si sovrapporrebbe a un terreno esistente."
+      exceedsMaxSize: "Impossibile espandere; supererebbe la dimensione massima del terreno."
+      exceedsWorldSize: "Impossibile espandere; supererebbe la dimensione del mondo."
+      canceled: "Espansione del terreno annullata da un addon di terze parti."
+      noPermission: "Non hai il permesso per espandere questo terreno."
+
+  landRenaming:
+    success:
+      renamed: "Il terreno §a{0} §7è stato rinominato con successo in §a{1}§7."
+      description: "Rinomina un terreno."
+      args:
+        landId: "L'ID del terreno che vuoi rinominare."
+        newName: "Il nuovo nome del terreno. Deve avere tra 2 e 55 caratteri."
+    failure:
+      noPermission: "Non hai il permesso per rinominare questo terreno."
+
+  landRestore:
+    success:
+      restored: "La terra §a{0} §7è stata ripristinata con successo utilizzando il backup nel cloud."
+      description: "Ripristina una terra utilizzando il suo backup nel cloud."
+      args:
+        landId: "L’ID della terra che vuoi ripristinare."
+    failure:
+      noPermission: "Non hai il permesso di ripristinare questa terra."
+      noBackup: "Non è disponibile alcun backup per questa terra."
+      networkError: "Si è verificato un errore di rete durante il recupero della terra dal cloud. Riprova più tardi."
+
+  landDescription:
+    success:
+      updated: "La descrizione del terreno §a{0} §7è stata aggiornata con successo."
+      description: "Aggiorna la descrizione di un terreno."
+      args:
+        landId: "L'ID del terreno che vuoi aggiornare."
+        newDescription: "La nuova descrizione del terreno."
+    failure:
+      noPermission: "Non hai il permesso per aggiornare la descrizione di questo terreno."
+
+  landTeleport:
+    success:
+      description: "Teletrasportati a un terreno."
+      args:
+        landId: "L'ID del terreno a cui vuoi teletrasportarti."
+      waiting:
+        title: "§6Teletrasporto in corso..."
+        description: "§7Teletrasporto in §a{0} §7secondi"
+      teleported:
+        title: "§6Teletrasportato!"
+        description: "§7Sei stato teletrasportato a §a{0}"
+    failure:
+      noPermission: "Non hai il permesso per teletrasportarti in questo terreno."
+      noSafeLocation: "Impossibile trovare una posizione sicura per il teletrasporto."
+
+  landPreview:
+    success:
+      started: "L'anteprima del terreno è iniziata. Ora puoi vedere i confini del terreno!"
+      description: "Controlla i confini di un terreno."
+      args:
+        landId: "L'ID del terreno che vuoi visualizzare in anteprima."
+    failure:
+      forbidden: "Non sei autorizzato a visualizzare l'anteprima di questo terreno."
+
+  confirmation:
+    success:
+      description: "Comando per confermare operazioni nel plugin."
+    failure:
+      noConfirmationPending: "Non ci sono conferme in sospeso da elaborare."
+
+  memberAddition:
+    success:
+      memberAdded: "Il giocatore {0} è stato aggiunto al terreno con il ruolo {1}."
+      addedToLand: "Sei stato aggiunto al terreno {0}."
+      description: "Aggiungi un giocatore al terreno."
+      args:
+        landId: "L'ID del terreno a cui vuoi aggiungere il giocatore."
+        playerName: "Il nome del giocatore che vuoi aggiungere."
+    failure:
+      alreadyMember: "Il giocatore {0} è già un membro del terreno."
+      noPermission: "Non hai il permesso per aggiungere giocatori a questo terreno."
+
+  memberRemoval:
+    success:
+      memberRemoved: "Il giocatore {0} è stato rimosso dal terreno."
+      removedFromLand: "Sei stato rimosso dal terreno {0}."
+      description: "Rimuovi un giocatore dal terreno."
+      args:
+        landId: "L'ID del terreno da cui vuoi rimuovere il giocatore."
+        playerName: "Il nome del giocatore che vuoi rimuovere."
+    failure:
+      notMember: "Il giocatore {0} non è un membro del terreno."
+      noPermission: "Non hai il permesso per rimuovere giocatori da questo terreno."
+
+  memberPromotion:
+    success:
+      memberPromoted: "Il giocatore {0} è stato promosso al ruolo di {1}."
+      promotedInLand: "Sei stato promosso al ruolo {0} nel terreno {1}."
+      description: "Promuovi un giocatore nel terreno."
+      args:
+        landId: "L'ID del terreno in cui vuoi promuovere il giocatore."
+        playerName: "Il nome del giocatore che vuoi promuovere."
+    failure:
+      notMember: "Il giocatore {0} non è un membro del terreno."
+      cannotPromote: "Il giocatore {0} ha già il ruolo massimo."
+      noPermission: "Non hai il permesso per promuovere giocatori in questo terreno."
+
+  memberDemotion:
+    success:
+      memberDemoted: "Il giocatore {0} è stato retrocesso al ruolo di {1}."
+      demotedInLand: "Sei stato retrocesso al ruolo {0} nel terreno {1}."
+      description: "Retrocedi un giocatore nel terreno."
+      args:
+        landId: "L'ID del terreno in cui vuoi retrocedere il giocatore."
+        playerName: "Il nome del giocatore che vuoi retrocedere."
+    failure:
+      notMember: "Il giocatore {0} non è un membro del terreno."
+      cannotDemote: "Il giocatore {0} ha già il ruolo minimo."
+      noPermission: "Non hai il permesso per retrocedere giocatori in questo terreno."
+
+  landInfo:
+    success:
+      description: "Visualizza le informazioni di un terreno."
+      args:
+        landId: "L'ID del terreno di cui vuoi vedere le informazioni."
+    failure:
+      notInLand: "Non ti trovi in un terreno."
+      noPermission: "Non hai il permesso per visualizzare le informazioni del terreno."
+
+  landsInfo:
+    success:
+      description: "Visualizza le informazioni di tutti i tuoi terreni."
+      args:
+        playerName: "Il nome del giocatore di cui vuoi vedere le terre."
+        page: "Il numero della pagina delle informazioni sui terreni."
+
+  groups:
+    failure:
+      unknownGroup: "Il gruppo {0} non esiste."
+      invalidPermission: "Hai utilizzato un permesso di accesso non valido!"
+    add:
+      success:
+        added: "Permesso {0} aggiunto al gruppo {1} per la proprietà {2}."
+        description: "Aggiungi un permesso a un gruppo di accesso."
+        args:
+          landId: "L'ID del terreno che possiede il gruppo."
+          groupName: "Il nome del gruppo a cui vuoi aggiungere il permesso."
+          permission: "Il permesso che vuoi aggiungere al gruppo."
+      failure:
+        alreadyExists: "Il gruppo {0} ha già il permesso {1} per la proprietà {2}."
+    remove:
+      success:
+        removed: "Permesso {0} rimosso dal gruppo {1} per la proprietà {2}."
+        description: "Rimuovi un permesso da un gruppo di accesso."
+        args:
+          landId: "Il nome del terreno che possiede il gruppo."
+          groupName: "Il nome del gruppo da cui vuoi rimuovere il permesso."
+          permission: "Il permesso che vuoi rimuovere dal gruppo."
+      failure:
+        doesNotExist: "Il gruppo {0} non ha il permesso {1} per la proprietà {2}."
+
+  flagToggle:
+    success:
+      flagSet: "Hai impostato il flag {0} come {1} per il terreno {2}."
+      description: "Attiva o disattiva un flag per un terreno."
+      args:
+        landId: "L'ID del terreno per cui vuoi attivare/disattivare il flag."
+        flag: "Il nome del flag che vuoi attivare/disattivare."
+    failure:
+      invalidFlag: "Hai inserito un flag non valido!"
+
+  help:
+    success:
+      description: "Visualizza la pagina di aiuto del plugin."
+      args:
+        page: "Il numero della pagina di aiuto che vuoi visualizzare."
+
+  menu:
+    success:
+      description: "Apri il menu principale di LandGuard Lite."
+
+  reload:
+    success:
+      description: "Ricarica la configurazione del plugin."
+
+  getAllLands:
+    success:
+      description: "Ottieni un elenco di tutti i terreni sul server."
+      args:
+        page: "Il numero della pagina che vuoi visualizzare."
+
+summaries:
+  landCreation:
+    title: "Creazione Terreno"
+    description: "§7Il terreno della tua terra (§a{0}§7) è stato definito ed è pronto per essere creato. Si prega di confermare i confini del terreno."
+
+  landInfo:
+    title: "Informazioni Terreno"
+    owner: "Proprietario: {0}"
+    world: "Mondo: {0}"
+    center: "Centro: {0}"
+    area: "Area: {0} sb."
+    volume: "Volume: {0} cb."
+    members: "Membri [{0}]"
+    cloudHover: "§7Clicca per visualizzare la terra su MineSphere."
+
+  landDeletion:
+    title: "Eliminazione Terreno"
+    description: "§7Stai per eliminare la terra §a{0}§7. Sei sicuro di voler procedere?"
+
+  confirmation:
+    hint: "§7Si prega di confermare l'operazione usando §a{0}§7."
+
+events:
+  landProtection:
+    failure:
+      blockBreak: "Non sei autorizzato a rompere blocchi in questa terra."
+      blockPlace: "Non sei autorizzato a piazzare blocchi in questa terra."
+      blockDamage: "Non sei autorizzato a danneggiare blocchi in questa terra."
+      blockIgnite: "Non sei autorizzato ad accendere il fuoco in questa terra."
+      interact: "Non sei autorizzato a interagire con oggetti in questa terra."
+      damageFriendly: "Non sei autorizzato a danneggiare mob amichevoli in questa terra."
+      damageHostile: "Non sei autorizzato a danneggiare mob ostili in questa terra."
+      enter: "Non sei autorizzato ad entrare in questa terra ({0})."
+      pvp: "Non sei autorizzato ad attaccare altri giocatori in questa terra."
+      ride: "Non sei autorizzato a cavalcare in questa terra."
+      vehicleUse: "Non sei autorizzato a usare veicoli in questa terra."
+      vehicleDestroy: "Non sei autorizzato a distruggere veicoli in questa terra."
+      teleport: "Non sei autorizzato a teletrasportarti in quella terra."
+      chestAccess: "Non sei autorizzato ad accedere alle casse in questa terra."
+      bedUse: "Non sei autorizzato a usare letti in questa terra."
+      portalCreation: "La creazione del portale non è possibile poiché intersecherebbe una terra protetta."
+      itemPickup: "Non sei autorizzato a raccogliere oggetti in questa terra."
+      fertilize: "Non sei autorizzato a fertilizzare in questa terra."
+    success:
+      enter: "Sei entrato in {0}."
+      exit: "Sei uscito da {0}."
+
+  landCreation:
+    success:
+      positionAdded: "Posizione aggiunta con successo!"
+
+ui:
+  land:
+    title: "§8Gestione Terreno"
+    landOwner: "§aProprietario: §7{0}"
+    landLocation: "§aPosizione: §7{0}"
+    landMembersItem:
+      title: "§aMembri"
+      lore: "§7Gestisci i membri del terreno."
+    landPermissionsItem:
+      title: "§aPermessi"
+      lore: "§7Gestisci i permessi per i gruppi di accesso."
+    landFlagsItem:
+      title: "§aFlag"
+      lore: "§7Attiva o disattiva i flag per il tuo terreno."
+    landTeleportItem:
+      title: "§aTeletrasporto"
+      lore: "§7Teletrasportati al terreno."
+    landUpdateNameItem:
+      title: "§aAggiorna Nome"
+      lore: "§7Aggiorna il nome del terreno."
+    landUpdateDescriptionItem:
+      title: "§aAggiorna Descrizione"
+      lore: "§7Aggiorna la descrizione del terreno."
+    landDeleteItem:
+      title: "§aElimina Terreno"
+      lore:
+        line1: "§7Elimina il terreno."
+        line2: "§cQuesto lascerà il tuo terreno non protetto."
+  lands:
+    title: "§8I Tuoi Terreni"
+    landRole: "§aRuolo: §7{0}"
+    ownerRole: "Proprietario"
+    landLocation: "§aPosizione: §7{0}"
+
+  members:
+    title: "§8Membri"
+    memberItem:
+      lore:
+        accessGroup: "§7Ruolo: §a{0}"
+        demote: "§a[Clic Destro] §7per promuovere il membro."
+        promote: "§a[Clic Sinistro] §7per retrocedere il membro."
+        remove: "§a[Shift+Clic] §7per rimuovere il membro."
+        removed: "§cMembro rimosso"
+        reAdd: "§a[Clic Destro] §7per riaggiungere il membro."
+    memberAddItem:
+      title: "§aAggiungi Membro"
+      lore:
+        clickToAdd: "§7Clicca per aggiungere un membro."
+
+  permissions:
+    title: "§8Permessi di {0}"
+    permissionItem:
+      lore:
+        permissionStatus: "§7Stato: {0}"
+        permissionGranted: "§aConsentito"
+        permissionDenied: "§cNegato"
+        clickToggle: "§7Clicca per cambiare il permesso."
+
+  flags:
+    title: "§8Flag"
+    flagItem:
+      lore:
+        flagStatus: "§7Stato: {0}"
+        flagEnabled: "§aAttivo"
+        flagDisabled: "§cDisattivo"
+        flagUnknown: "§7Sconosciuto"
+        clickToggle: "§7Clicca per cambiare l’impostazione."
+
+  accessGroups:
+    title: "§8Gruppi di Accesso"
+    accessGroupItem:
+      lore:
+        clickToManage: "§7Clicca per gestire il gruppo di accesso."
+
+  pages:
+    previous:
+      title: "§aPagina Precedente"
+      disabled: "§cNon puoi andare più indietro"
+    next:
+      title: "§aPagina Successiva"
+      disabled: "§cNon puoi andare più avanti"
+    back:
+      title: "§aIndietro"
+      description: "§7Torna al menu precedente."
+    afterPage: "§7Vai alla pagina {0} di {1}"
+
+interaction:
+  help: "Per ogni passaggio, scrivi il tuo input nella chat!"
+  cancel: "Puoi annullare questa interazione in qualsiasi momento usando {0}."
+  invalidInput: "Input non valido. Per favore riprova."
+
+  landCreation:
+    title: "Creazione Terreno"
+    description: "Il processo di creazione del terreno è iniziato. Segui le istruzioni per creare il tuo terreno."
+    cancel: "La creazione del terreno è stata annullata."
+    prompt:
+      name: "Fornisci un nome per il tuo terreno."
+      nameHint: "Il nome del tuo terreno. Assicurati che sia tra 2 e 55 caratteri."
+      description: "Fornisci una descrizione per il tuo terreno."
+      descriptionHint: "La descrizione del tuo terreno. Assicurati che abbia al massimo 220 caratteri."
+
+  landRenaming:
+    title: "Rinomina Terreno"
+    description: "Stai per rinominare il terreno {0}."
+    cancel: "La rinomina del terreno è stata annullata."
+    prompt:
+      name: "Fornisci un nuovo nome per il tuo terreno."
+      nameHint: "Il nuovo nome del tuo terreno. Assicurati che sia tra 2 e 55 caratteri."
+
+  landDescriptionUpdate:
+    title: "Aggiorna Descrizione Terreno"
+    description: "Stai per aggiornare la descrizione del terreno {0}."
+    cancel: "L'aggiornamento della descrizione del terreno è stato annullato."
+    prompt:
+      description: "Fornisci una nuova descrizione per il tuo terreno."
+      descriptionHint: "La nuova descrizione del tuo terreno. Assicurati che abbia al massimo 220 caratteri."
+
+  memberAddition:
+    title: "Aggiunta membro"
+    description: "Stai per aggiungere un membro al terreno {0}."
+    cancel: "L’aggiunta del membro è stata annullata."
+    prompt:
+      playerName: "Inserisci il nome del giocatore che vuoi aggiungere."
+
+placeholders:
+  boolean:
+    true: "§aSì"
+    false: "§cNo"
+
+items:
+  landCreationTool:
+    name: "§9Strumento di Creazione Terreno"
+    tip: "§a[Clic destro] §7per segnare gli angoli."

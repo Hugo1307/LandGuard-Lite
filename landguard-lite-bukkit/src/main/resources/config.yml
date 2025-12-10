@@ -1,0 +1,180 @@
+# LandGuard-Lite configuration file
+
+# Register your server at https://minesphere.app to obtain the serverId and serverSecret
+cloud:
+  serverId: ""                                                # The ID of the server in the MineSphere cloud
+  serverSecret: ""                                            # The secret of the server in the MineSphere cloud
+
+database:
+  dbms: "sqlite"                                              # The database management system used (sqlite, mysql, mariadb or postgres)
+  address: "localhost"                                        # The address of the database server (not needed for sqlite)
+  port: 3306                                                  # The port of the database server (not needed for sqlite)
+  name: "land_guard_lite"                                     # The name of the database
+  user: "root"                                                # The user of the database
+  password: "admin"                                           # The password of the database user
+
+general:
+  defaultDescription: "A new land from LandGuard Lite"        # The default description for new lands
+  maxLandsPerPlayer: 5                                        # The maximum number of lands a player can own
+
+land:
+  minLandArea: 25                                             # The minimum area of a land in blocks
+  maxLandArea: 5000                                           # The maximum area of a land in blocks
+  maxMembers: 20                                              # The maximum number of members a land can have
+  geometry:
+    biDimensional: false                                      # Whether lands are bi-dimensional (true) or tri-dimensional (false)
+    minHeight: -64                                            # The minimum height of a land in blocks
+    maxHeight: 320                                            # The maximum height of a land in blocks
+
+costs:
+  create:
+    enabled: false                                            # Whether land creation costs are enabled
+    onCreate: 100                                             # Cost charged when creating a land independently of its area
+    perBlock: 1                                               # Cost charged per block when creating a land
+  delete:
+    enabled: false                                            # Whether land deletion costs are enabled
+    onDelete: 100                                             # Cost charged when deleting a land
+  expand:
+    enabled: false                                            # Whether land expansion costs are enabled
+    onExpand: 100                                             # Cost charged when expanding a land
+    perBlock: 1                                               # Cost charged per block when expanding a land
+  rename:
+    enabled: false                                            # Whether land renaming costs are enabled
+    onRename: 100                                             # Cost charged when renaming a land
+  description:
+    enabled: false                                            # Whether land description costs are enabled
+    onUpdate: 100                                             # Cost charged when changing a land's description
+  teleport:
+    enabled: false                                            # Whether land teleport costs are enabled
+    cost: 100                                                 # Cost charged when teleporting to a land
+  members:
+    add:
+      enabled: false                                          # Whether adding members to a land costs are enabled
+      cost: 100                                               # Cost charged when adding a member to a land
+    remove:
+      enabled: false                                          # Whether removing members from a land costs are enabled
+      cost: 100                                               # Cost charged when removing a member from a land
+    promote:
+      enabled: false                                          # Whether promoting members in a land costs are enabled
+      cost: 100                                               # Cost charged when promoting a member in a land
+    demote:
+      enabled: false                                          # Whether demoting members in a land costs are enabled
+      cost: 100                                               # Cost charged when demoting a member in a land
+  groups:
+    add:
+      enabled: false                                          # Whether adding groups to a land costs are enabled
+      cost: 100                                               # Cost charged when adding a permission to a land group
+    remove:
+      enabled: false                                          # Whether removing groups from a land costs are enabled
+      cost: 100                                               # Cost charged when removing a permission from a land group
+  flags:
+    enabled: false                                            # Whether land protection costs are enabled
+    onFlagToggle: 100                                         # Cost charged when toggling a land protection flag
+  restore:
+    enabled: false                                            # Whether land restoration costs are enabled
+    cost: 100000                                              # Cost charged when restoring a land
+
+protection:
+  # The default access groups created for new lands
+  defaultAccessGroups:
+    - name: "Visitor"
+      accessLevel: 0
+      permissions:
+        - "INTERACT"
+        - "ENTER"
+        - "BED_USE"
+        - "ITEM_PICKUP"
+    - name: "Member"
+      accessLevel: 1
+      permissions:
+        - "BREAK_BLOCKS"
+        - "PLACE_BLOCKS"
+        - "INTERACT"
+        - "ENTER"
+        - "BED_USE"
+        - "ITEM_PICKUP"
+        - "DAMAGE_FRIENDLY_MOBS"
+        - "DAMAGE_HOSTILE_MOBS"
+        - "CHEST_ACCESS"
+        - "TELEPORT"
+    - name: "Admin"
+      accessLevel: 2
+      permissions:
+        - "BREAK_BLOCKS"
+        - "PLACE_BLOCKS"
+        - "INTERACT"
+        - "DAMAGE_FRIENDLY_MOBS"
+        - "DAMAGE_HOSTILE_MOBS"
+        - "ENTER"
+        - "IGNITE"
+        - "CHEST_ACCESS"
+        - "RIDE"
+        - "VEHICLE_DESTROY"
+        - "VEHICLE_USE"
+        - "BED_USE"
+        - "ITEM_PICKUP"
+        - "FERTILIZE"
+        - "TELEPORT"
+        - "MANAGE_MEMBERS"
+        - "MANAGE_ROLES"
+        - "MANAGE_PERMISSIONS"
+        - "MANAGE_FLAGS"
+        - "EXPAND"
+
+  # The default flag values for new lands. These flags set the behaviour for non-members and for events not explicitly
+  # associated with a player.
+  defaultFlagValues:
+    - flag: "BLOCK_BREAK"
+      enabled: false
+    - flag: "BLOCK_PLACE"
+      enabled: false
+    - flag: "INTERACT"
+      enabled: false
+    - flag: "DAMAGE_FRIENDLY_MOBS"
+      enabled: false
+    - flag: "DAMAGE_HOSTILE_MOBS"
+      enabled: true
+    - flag: "RECEIVE_DAMAGE"
+      enabled: false
+    - flag: "MOB_SPAWNING"
+      enabled: true
+    - flag: "TNT_EXPLOSIONS"
+      enabled: false
+    - flag: "CREEPER_EXPLOSIONS"
+      enabled: false
+    - flag: "OTHER_EXPLOSIONS"
+      enabled: false
+    - flag: "ENTER"
+      enabled: true
+    - flag: "IGNITE"
+      enabled: false
+    - flag: "FIRE_SPREADING"
+      enabled: false
+    - flag: "BLOCK_SPREADING"
+      enabled: true
+    - flag: "WATER_FLOW"
+      enabled: true
+    - flag: "LAVA_FLOW"
+      enabled: true
+    - flag: "PVP"
+      enabled: true
+    - flag: "CHEST_ACCESS"
+      enabled: false
+    - flag: "PISTON_USE"
+      enabled: false
+    - flag: "LEAVE_DECAY"
+      enabled: true
+    - flag: "RIDE"
+      enabled: false
+    - flag: "VEHICLE_PLACE"
+      enabled: false
+    - flag: "VEHICLE_DESTROY"
+      enabled: false
+    - flag: "VEHICLE_USE"
+      enabled: false
+    - flag: "BED_USE"
+      enabled: false
+    - flag: "ITEM_PICKUP"
+      enabled: false
+    - flag: "FERTILIZE"
+      enabled: false

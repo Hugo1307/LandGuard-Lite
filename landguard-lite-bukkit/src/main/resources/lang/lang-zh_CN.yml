@@ -1,0 +1,426 @@
+commands:
+  success:
+    configReloaded: "配置已成功重新加载。"
+    clickToSuggestCommand: "点击以将命令添加到聊天。"
+  failure:
+    playerOnly: "此命令只能由玩家执行。"
+    invalidArguments: "提供了不正确的参数 - §e{0} §7在位置 §e{1}§7。"
+    noPermission: "您没有权限执行此命令。"
+    playerNotFound: "未找到指定的玩家。"
+    landNotFound: "未找到土地 {0}。"
+    clickToSuggestCommand: "点击以建议命令。"
+    notEnoughMoney: "您的钱不够，执行此操作需要 {0}。"
+    forbiddenOperation: "您不允许执行此操作。"
+    unknownError: "处理此操作时发生错误，请重试..."
+    noLandsFound: "未找到土地。"
+
+  landCreation:
+    success:
+      started: "土地创建过程已启动！请使用 §a土地创建工具 §7设置土地的最小和最大位置。"
+      confirmed: "土地创建已成功确认。"
+      description: "创建一块新的土地。"
+    failure:
+      twoPositionsRequired: "创建土地需要两个位置，请标记两个位置。"
+      intersectsExistingLand: "您尝试创建的土地与现有土地相交。"
+      maxLandsReached: "您已达到可以拥有的最大土地数量。"
+      areaExceedsLimits: "土地面积超过最大限制。"
+      areaBelowLimits: "土地面积低于最小限制。"
+      notStarted: "土地创建过程尚未开始。"
+      positionsCleared: "土地位置已清除。请重新标记位置或取消土地创建。"
+
+  landCancel:
+    success:
+      canceled: "土地创建已成功取消。"
+      description: "取消创建新土地。"
+
+  landDeletion:
+    success:
+      deleted: "土地 {0} 已成功删除。"
+      description: "删除一块土地。"
+      args:
+        landId: "您要删除的土地 ID。"
+    failure:
+      confirmationFailed: "无法删除土地；确认失败。"
+
+  landExpansion:
+    success:
+      expanded: "土地 {0} 已成功向 {2} 方向扩展 {1} 行。"
+      description: "扩展一块土地。"
+      args:
+        landId: "您要扩展的土地 ID。"
+        direction: "您要扩展的方向。"
+        rows: "您要扩展的行数。"
+    failure:
+      unknownDirection: "无法扩展到未知方向（{0}）。"
+      intersectsLand: "无法扩展；会与现有土地相交。"
+      exceedsMaxSize: "无法扩展；会超过土地的最大大小。"
+      exceedsWorldSize: "无法扩展；会超过世界大小。"
+      canceled: "土地扩展已被第三方插件取消。"
+      noPermission: "您没有权限扩展此土地。"
+
+  landRenaming:
+    success:
+      renamed: "土地 §a{0} §7已成功重命名为 §a{1}§7。"
+      description: "重命名一块土地。"
+      args:
+        landId: "您要重命名的土地 ID。"
+        newName: "土地的新名称，确保其长度在 2 到 55 个字符之间。"
+    failure:
+      noPermission: "您没有权限重命名此土地。"
+
+  landRestore:
+    success:
+      restored: "土地 §a{0} §7已成功使用云端备份进行恢复。"
+      description: "使用云端备份恢复一块土地。"
+      args:
+        landId: "你想要恢复的土地ID。"
+    failure:
+      noPermission: "你没有权限恢复这块土地。"
+      noBackup: "此土地没有可用的备份。"
+      networkError: "从云端获取土地时发生网络错误。请稍后再试。"
+
+  landDescription:
+    success:
+      updated: "土地 §a{0} §7的描述已成功更新。"
+      description: "更新土地的描述。"
+      args:
+        landId: "您要更新的土地 ID。"
+        newDescription: "土地的新描述。"
+    failure:
+      noPermission: "您没有权限更新此土地的描述。"
+
+  landTeleport:
+    success:
+      description: "传送到一块土地。"
+      args:
+        landId: "您要传送到的土地 ID。"
+      waiting:
+        title: "§6正在传送..."
+        description: "§7将在 §a{0} §7秒后传送"
+      teleported:
+        title: "§6已传送！"
+        description: "§7您已传送到 §a{0}"
+    failure:
+      noPermission: "您没有权限传送到此土地。"
+      noSafeLocation: "无法找到安全的位置进行传送。"
+
+  landPreview:
+    success:
+      started: "土地预览已开始。你现在可以看到土地的边界了！"
+      description: "查看一块土地的边界。"
+      args:
+        landId: "你想预览的土地ID。"
+    failure:
+      forbidden: "你没有权限预览这块土地。"
+
+  confirmation:
+    success:
+      description: "插件中用于确认操作的命令。"
+    failure:
+      noConfirmationPending: "没有待处理的确认。"
+
+  memberAddition:
+    success:
+      memberAdded: "玩家 {0} 已被添加到土地，角色为 {1}。"
+      addedToLand: "您已被添加到土地 {0}。"
+      description: "将玩家添加到土地。"
+      args:
+        landId: "您要将玩家添加到的土地 ID。"
+        playerName: "您要添加的玩家名称。"
+    failure:
+      alreadyMember: "玩家 {0} 已是该土地的成员。"
+      noPermission: "您没有权限将玩家添加到此土地。"
+
+  memberRemoval:
+    success:
+      memberRemoved: "玩家 {0} 已从土地中移除。"
+      removedFromLand: "您已从土地 {0} 中移除。"
+      description: "将玩家从土地中移除。"
+      args:
+        landId: "您要将玩家移除的土地 ID。"
+        playerName: "您要移除的玩家名称。"
+    failure:
+      notMember: "玩家 {0} 不是该土地的成员。"
+      noPermission: "您没有权限从此土地中移除玩家。"
+
+  memberPromotion:
+    success:
+      memberPromoted: "玩家 {0} 已晋升为角色 {1}。"
+      promotedInLand: "您已在土地 {1} 中晋升为角色 {0}。"
+      description: "在土地中晋升玩家。"
+      args:
+        landId: "您要在其中晋升玩家的土地 ID。"
+        playerName: "您要晋升的玩家名称。"
+    failure:
+      notMember: "玩家 {0} 不是该土地的成员。"
+      cannotPromote: "玩家 {0} 已处于最高角色。"
+      noPermission: "您没有权限在此土地中晋升玩家。"
+
+  memberDemotion:
+    success:
+      memberDemoted: "玩家 {0} 已降级为角色 {1}。"
+      demotedInLand: "您已在土地 {1} 中降级为角色 {0}。"
+      description: "在土地中降级玩家。"
+      args:
+        landId: "您要在其中降级玩家的土地 ID。"
+        playerName: "您要降级的玩家名称。"
+    failure:
+      notMember: "玩家 {0} 不是该土地的成员。"
+      cannotDemote: "玩家 {0} 已处于最低角色。"
+      noPermission: "您没有权限在此土地中降级玩家。"
+
+  landInfo:
+    success:
+      description: "查看土地信息。"
+      args:
+        landId: "您要查看信息的土地 ID。"
+    failure:
+      notInLand: "您不在土地中。"
+      noPermission: "您没有权限查看土地信息。"
+
+  landsInfo:
+    success:
+      description: "查看所有土地的信息。"
+      args:
+        playerName: "您想要查看其土地的玩家的姓名。"
+        page: "要查看的页面。"
+
+  groups:
+    failure:
+      unknownGroup: "组 {0} 不存在。"
+      invalidPermission: "您使用了无效的访问权限！"
+    add:
+      success:
+        added: "权限 {0} 已添加到组 {1}，适用于属性 {2}。"
+        description: "将权限添加到访问组。"
+        args:
+          landId: "拥有该组的土地 ID。"
+          groupName: "您要添加权限的组名称。"
+          permission: "您要添加到该组的权限。"
+      failure:
+        alreadyExists: "组 {0} 已拥有权限 {1}，适用于属性 {2}。"
+    remove:
+      success:
+        removed: "权限 {0} 已从组 {1} 中移除，适用于属性 {2}。"
+        description: "从访问组中移除权限。"
+        args:
+          landId: "拥有该组的土地名称。"
+          groupName: "您要移除权限的组名称。"
+          permission: "您要从该组中移除的权限。"
+      failure:
+        doesNotExist: "组 {0} 没有权限 {1}，适用于属性 {2}。"
+
+  flagToggle:
+    success:
+      flagSet: "您已将标志 {0} 设置为 {1}，适用于土地 {2}。"
+      description: "切换土地标志的值。"
+      args:
+        landId: "您要切换标志的土地 ID。"
+        flag: "您要切换的标志名称。"
+    failure:
+      invalidFlag: "您输入了无效的标志！"
+
+  help:
+    success:
+      description: "查看插件的帮助页面。"
+      args:
+        page: "要查看的帮助页面。"
+
+  menu:
+    success:
+      description: "打开 LandGuard Lite 主菜单。"
+
+  reload:
+    success:
+      description: "重新加载插件的配置。"
+
+  getAllLands:
+    success:
+      description: "获取服务器上所有土地的列表。"
+      args:
+        page: "你想查看的页码。"
+
+summaries:
+  landCreation:
+    title: "土地创建"
+    description: "§7您的土地（§a{0}§7）的地形已定义并准备好创建。请确认地形边界。"
+
+  landInfo:
+    title: "土地信息"
+    owner: "所有者: {0}"
+    world: "世界: {0}"
+    center: "中心: {0}"
+    area: "面积: {0} 平方块"
+    volume: "体积: {0} 立方块"
+    members: "成员 [{0}]"
+    cloudHover: "§7点击以在 MineSphere 中查看土地。"
+
+  landDeletion:
+    title: "土地删除"
+    description: "§7您即将删除土地 §a{0}§7。您确定要继续吗？"
+
+  confirmation:
+    hint: "§7请使用 §a{0}§7 确认操作。"
+
+events:
+  landProtection:
+    failure:
+      blockBreak: "您不允许在此土地中破坏方块。"
+      blockPlace: "您不允许在此土地中放置方块。"
+      blockDamage: "您不允许在此土地中损坏方块。"
+      blockIgnite: "您不允许在此土地中点燃方块。"
+      interact: "您不允许在此土地中与物品互动。"
+      damageFriendly: "您不允许在此土地中伤害友好生物。"
+      damageHostile: "您不允许在此土地中伤害敌对生物。"
+      enter: "您不允许进入此土地（{0}）。"
+      pvp: "您不允许在此土地中攻击玩家。"
+      ride: "您不允许在此土地中骑乘。"
+      vehicleUse: "您不允许在此土地中使用载具。"
+      vehicleDestroy: "您不允许在此土地中摧毁载具。"
+      teleport: "您不允许传送到该土地。"
+      chestAccess: "您不允许在此土地中打开箱子。"
+      bedUse: "您不允许在此土地中使用床铺。"
+      portalCreation: "无法创建传送门，因为它会与受保护的土地相交。"
+      itemPickup: "您不允许在此土地中拾取物品。"
+      fertilize: "您不允许在此土地中施肥。"
+    success:
+      enter: "您已进入 {0}。"
+      exit: "您已退出 {0}。"
+
+  landCreation:
+    success:
+      positionAdded: "位置已成功添加！"
+
+ui:
+  land:
+    title: "§8土地管理"
+    landOwner: "§a所有者：§7{0}"
+    landLocation: "§a位置：§7{0}"
+    landMembersItem:
+      title: "§a成员"
+      lore: "§7管理土地成员。"
+    landPermissionsItem:
+      title: "§a权限"
+      lore: "§7管理访问组的权限。"
+    landFlagsItem:
+      title: "§a标志"
+      lore: "§7切换土地的标志设置。"
+    landTeleportItem:
+      title: "§a传送"
+      lore: "§7传送到土地。"
+    landUpdateNameItem:
+      title: "§a更新名称"
+      lore: "§7更新土地名称。"
+    landUpdateDescriptionItem:
+      title: "§a更新描述"
+      lore: "§7更新土地描述。"
+    landDeleteItem:
+      title: "§a删除土地"
+      lore:
+        line1: "§7删除这块土地。"
+        line2: "§c这将使你的土地不再受保护。"
+  lands:
+    title: "§8你的土地"
+    landRole: "§a角色：§7{0}"
+    ownerRole: "所有者"
+    landLocation: "§a位置：§7{0}"
+
+  members:
+    title: "§8成员"
+    memberItem:
+      lore:
+        accessGroup: "§7角色：§a{0}"
+        demote: "§a[右键] §7提升成员等级。"
+        promote: "§a[左键] §7降低成员等级。"
+        remove: "§a[Shift+点击] §7移除成员。"
+        removed: "§c成员已移除"
+        reAdd: "§a[右键] §7重新添加成员。"
+    memberAddItem:
+      title: "§a添加成员"
+      lore:
+        clickToAdd: "§7点击添加一个成员。"
+
+  permissions:
+    title: "§8{0} 的权限"
+    permissionItem:
+      lore:
+        permissionStatus: "§7状态：{0}"
+        permissionGranted: "§a已授权"
+        permissionDenied: "§c已拒绝"
+        clickToggle: "§7点击切换权限状态。"
+
+  flags:
+    title: "§8标志"
+    flagItem:
+      lore:
+        flagStatus: "§7状态：{0}"
+        flagEnabled: "§a已启用"
+        flagDisabled: "§c已禁用"
+        flagUnknown: "§7未知"
+        clickToggle: "§7点击切换设置。"
+
+  accessGroups:
+    title: "§8访问组"
+    accessGroupItem:
+      lore:
+        clickToManage: "§7点击管理访问组。"
+
+  pages:
+    previous:
+      title: "§a上一页"
+      disabled: "§c你无法再向前翻页了"
+    next:
+      title: "§a下一页"
+      disabled: "§c你无法再向后翻页了"
+    back:
+      title: "§a返回"
+      description: "§7返回到上一个菜单。"
+    afterPage: "§7前往第 {0} 页，共 {1} 页"
+
+interaction:
+  help: "对于每个步骤，请在聊天中输入您的输入！"
+  cancel: "您可以随时使用 {0} 取消此交互。"
+  invalidInput: "无效的输入。请再试一次。"
+
+  landCreation:
+    title: "土地创建"
+    description: "土地创建过程已开始。请按照指示创建您的土地。"
+    cancel: "土地创建已被取消。"
+    prompt:
+      name: "为您的土地提供一个名称。"
+      nameHint: "土地的名称。确保它有 2 到 55 个字符。"
+      description: "为您的土地提供一个描述。"
+      descriptionHint: "土地的描述。确保它最多有 220 个字符。"
+
+  landRenaming:
+    title: "土地重命名"
+    description: "您即将重命名土地 {0}。"
+    cancel: "土地重命名已被取消。"
+    prompt:
+      name: "为您的土地提供一个新名称。"
+      nameHint: "土地的新名称。确保它有 2 到 55 个字符。"
+
+  landDescriptionUpdate:
+    title: "土地描述更新"
+    description: "您即将更新土地 {0} 的描述。"
+    cancel: "土地描述更新已被取消。"
+    prompt:
+      description: "为您的土地提供一个新描述。"
+      descriptionHint: "土地的新描述。确保它最多有 220 个字符。"
+
+  memberAddition:
+    title: "添加成员"
+    description: "你即将向土地 {0} 添加一名成员。"
+    cancel: "添加成员操作已取消。"
+    prompt:
+      playerName: "请输入你想添加的玩家名称。"
+
+placeholders:
+  boolean:
+    true: "§a是"
+    false: "§c否"
+
+items:
+  landCreationTool:
+    name: "§9土地创建工具"
+    tip: "§a[右键点击] §7标记角落。"

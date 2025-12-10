@@ -1,0 +1,427 @@
+commands:
+  success:
+    configReloaded: "Die Konfiguration wurde erfolgreich neu geladen."
+    clickToSuggestCommand: "Klicken Sie hier, um den Befehl zum Chat hinzuzufügen."
+  failure:
+    playerOnly: "Dieser Befehl kann nur von einem Spieler ausgeführt werden."
+    invalidArguments: "Es wurden falsche Argumente übergeben - §e{0} §7an Position §e{1}§7."
+    noPermission: "Sie haben keine Berechtigung, diesen Befehl auszuführen."
+    playerNotFound: "Der angegebene Spieler wurde nicht gefunden."
+    landNotFound: "Das Land {0} wurde nicht gefunden."
+    clickToSuggestCommand: "Klicken Sie hier, um den Befehl vorzuschlagen."
+    notEnoughMoney: "Sie haben nicht genug Geld. Sie benötigen {0}, um diese Operation auszuführen."
+    forbiddenOperation: "Sie dürfen dies nicht tun."
+    unknownError: "Ein Fehler ist bei der Verarbeitung dieser Operation aufgetreten. Bitte versuchen Sie es erneut..."
+    noLandsFound: "Keine Länder gefunden."
+
+  landCreation:
+    success:
+      started: "Der Land-Erstellungsprozess wurde gestartet! Bitte verwenden Sie das §aLand Creation Tool §7, um die minimalen und maximalen Positionen Ihres Landes festzulegen."
+      confirmed: "Die Land-Erstellung wurde erfolgreich bestätigt."
+      description: "Erstellen Sie ein neues Land."
+    failure:
+      twoPositionsRequired: "Es werden zwei Positionen benötigt, um die Land-Erstellung abzuschließen. Bitte markieren Sie beide Positionen."
+      intersectsExistingLand: "Das Land, das Sie erstellen möchten, schneidet sich mit einem bestehenden Land."
+      maxLandsReached: "Sie haben die maximale Anzahl an Ländern erreicht, die Sie besitzen können."
+      areaExceedsLimits: "Die Landfläche überschreitet das maximale Limit."
+      areaBelowLimits: "Die Landfläche liegt unter dem Mindestlimit."
+      notStarted: "Der Land-Erstellungsprozess wurde noch nicht gestartet."
+      positionsCleared: "Die Land-Positionen wurden gelöscht. Bitte markieren Sie die Positionen erneut oder brechen Sie die Land-Erstellung ab."
+
+  landCancel:
+    success:
+      canceled: "Die Land-Erstellung wurde erfolgreich abgebrochen."
+      description: "Brechen Sie die Erstellung eines neuen Landes ab."
+
+  landDeletion:
+    success:
+      deleted: "Land {0} wurde erfolgreich gelöscht."
+      description: "Löschen Sie ein Land."
+      args:
+        landId: "Die ID des Landes, das Sie löschen möchten."
+    failure:
+      confirmationFailed: "Das Land konnte nicht gelöscht werden; die Bestätigung ist fehlgeschlagen."
+
+  landExpansion:
+    success:
+      expanded: "Land {0} wurde erfolgreich um {1} Reihe(n) in Richtung {2} erweitert."
+      description: "Erweitern Sie ein Land."
+      args:
+        landId: "Die ID des Landes, das Sie erweitern möchten."
+        direction: "Die Richtung, in die Sie erweitern möchten."
+        rows: "Die Anzahl der Reihen, die Sie erweitern möchten."
+    failure:
+      unknownDirection: "Kann in unbekannte Richtung ({0}) nicht erweitern."
+      intersectsLand: "Erweiterung nicht möglich; es würde ein bestehendes Land überschneiden."
+      exceedsMaxSize: "Erweiterung nicht möglich; es würde die maximale Größe eines Landes überschreiten."
+      exceedsWorldSize: "Erweiterung nicht möglich; es würde die Weltgröße überschreiten."
+      canceled: "Die Land-Erweiterung wurde von einem Drittanbieter-Addon abgebrochen."
+      noPermission: "Sie haben keine Berechtigung, dieses Land zu erweitern."
+
+  landRenaming:
+    success:
+      renamed: "Land §a{0} §7wurde erfolgreich in §a{1}§7 umbenannt."
+      description: "Benennen Sie ein Land um."
+      args:
+        landId: "Die ID des Landes, das Sie umbenennen möchten."
+        newName: "Der neue Name des Landes. Stellen Sie sicher, dass er zwischen 2 und 55 Zeichen hat."
+    failure:
+      noPermission: "Sie haben keine Berechtigung, dieses Land umzubenennen."
+
+  landRestore:
+    success:
+      restored: "Das Land §a{0} §7wurde erfolgreich mithilfe des Cloud-Backups wiederhergestellt."
+      description: "Stelle ein Land mithilfe seines Cloud-Backups wieder her."
+      args:
+        landId: "Die ID des Landes, das du wiederherstellen möchtest."
+    failure:
+      noPermission: "Du hast keine Berechtigung, dieses Land wiederherzustellen."
+      noBackup: "Für dieses Land ist kein Backup verfügbar."
+      networkError: "Beim Abrufen des Landes aus der Cloud ist ein Netzwerkfehler aufgetreten. Bitte versuche es später erneut."
+
+  landDescription:
+    success:
+      updated: "Die Beschreibung des Landes §a{0} §7wurde erfolgreich aktualisiert."
+      description: "Aktualisieren Sie die Beschreibung eines Landes."
+      args:
+        landId: "Die ID des Landes, dessen Beschreibung Sie aktualisieren möchten."
+        newDescription: "Die neue Beschreibung des Landes."
+    failure:
+      noPermission: "Sie haben keine Berechtigung, die Beschreibung dieses Landes zu aktualisieren."
+
+  landTeleport:
+    success:
+      description: "Teleportieren Sie zu einem Land."
+      args:
+        landId: "Die ID des Landes, zu dem Sie sich teleportieren möchten."
+      waiting:
+        title: "§6Teleportieren..."
+        description: "§7Teleportieren in §a{0} §7Sekunden"
+      teleported:
+        title: "§6Teleportiert!"
+        description: "§7Sie wurden zu §a{0} teleportiert."
+    failure:
+      noPermission: "Sie haben keine Berechtigung, zu diesem Land zu teleportieren."
+      noSafeLocation: "Es konnte kein sicherer Ort zum Teleportieren gefunden werden."
+
+  landPreview:
+    success:
+      started: "Die Grundstücksvorschau wurde gestartet. Du kannst jetzt die Grenzen des Grundstücks sehen!"
+      description: "Überprüfe die Grenzen eines Grundstücks."
+      args:
+        landId: "Die ID des Grundstücks, das du dir ansehen möchtest."
+    failure:
+      forbidden: "Du darfst dieses Grundstück nicht anzeigen."
+
+  confirmation:
+    success:
+      description: "Befehl zur Bestätigung von Operationen im Plugin."
+    failure:
+      noConfirmationPending: "Es liegt keine ausstehende Bestätigung vor, die verarbeitet werden könnte."
+
+  memberAddition:
+    success:
+      memberAdded: "Spieler {0} wurde mit der Rolle {1} zum Land hinzugefügt."
+      addedToLand: "Sie wurden zum Land {0} hinzugefügt."
+      description: "Fügen Sie einen Spieler zum Land hinzu."
+      args:
+        landId: "Die ID des Landes, zu dem Sie den Spieler hinzufügen möchten."
+        playerName: "Der Name des Spielers, den Sie hinzufügen möchten."
+    failure:
+      alreadyMember: "Spieler {0} ist bereits Mitglied des Landes."
+      noPermission: "Sie haben keine Berechtigung, Spieler zu diesem Land hinzuzufügen."
+
+  memberRemoval:
+    success:
+      memberRemoved: "Spieler {0} wurde aus dem Land entfernt."
+      removedFromLand: "Sie wurden aus dem Land {0} entfernt."
+      description: "Entfernen Sie einen Spieler aus dem Land."
+      args:
+        landId: "Die ID des Landes, aus dem Sie den Spieler entfernen möchten."
+        playerName: "Der Name des Spielers, den Sie entfernen möchten."
+    failure:
+      notMember: "Spieler {0} ist kein Mitglied des Landes."
+      noPermission: "Sie haben keine Berechtigung, Spieler aus diesem Land zu entfernen."
+
+  memberPromotion:
+    success:
+      memberPromoted: "Spieler {0} wurde zur Rolle {1} befördert."
+      promotedInLand: "Sie wurden zur Rolle {0} im Land {1} befördert."
+      description: "Befördern Sie einen Spieler im Land."
+      args:
+        landId: "Die ID des Landes, in dem Sie den Spieler befördern möchten."
+        playerName: "Der Name des Spielers, den Sie befördern möchten."
+    failure:
+      notMember: "Spieler {0} ist kein Mitglied des Landes."
+      cannotPromote: "Spieler {0} ist bereits auf der höchsten Rolle."
+      noPermission: "Sie haben keine Berechtigung, Spieler in diesem Land zu befördern."
+
+  memberDemotion:
+    success:
+      memberDemoted: "Spieler {0} wurde zur Rolle {1} degradiert."
+      demotedInLand: "Sie wurden zur Rolle {0} im Land {1} degradiert."
+      description: "Degradieren Sie einen Spieler im Land."
+      args:
+        landId: "Die ID des Landes, in dem Sie den Spieler degradieren möchten."
+        playerName: "Der Name des Spielers, den Sie degradieren möchten."
+    failure:
+      notMember: "Spieler {0} ist kein Mitglied des Landes."
+      cannotDemote: "Spieler {0} ist bereits auf der niedrigsten Rolle."
+      noPermission: "Sie haben keine Berechtigung, Spieler in diesem Land zu degradieren."
+
+  landInfo:
+    success:
+      description: "Zeigen Sie Informationen zu einem Land an."
+      args:
+        landId: "Die ID des Landes, zu dem Sie Informationen anzeigen möchten."
+    failure:
+      notInLand: "Sie befinden sich in keinem Land."
+      noPermission: "Sie haben keine Berechtigung, Landinformationen anzuzeigen."
+
+  landsInfo:
+    success:
+      description: "Zeigen Sie Informationen zu all Ihren Ländern an."
+      args:
+        playerName: "Der Name des Spielers, dessen Länder Sie anzeigen möchten."
+        page: "Die Seite, die Sie anzeigen möchten."
+
+  groups:
+    failure:
+      unknownGroup: "Die Gruppe {0} existiert nicht."
+      invalidPermission: "Sie haben eine ungültige Zugriffsberechtigung verwendet!"
+    add:
+      success:
+        added: "Berechtigung {0} wurde der Gruppe {1} für die Eigenschaft {2} hinzugefügt."
+        description: "Fügen Sie einer Zugriff-Gruppe eine Berechtigung hinzu."
+        args:
+          landId: "Die ID des Landes, das die Gruppe besitzt."
+          groupName: "Der Name der Gruppe, der Sie die Berechtigung hinzufügen möchten."
+          permission: "Die Berechtigung, die Sie der Gruppe hinzufügen möchten."
+      failure:
+        alreadyExists: "Gruppe {0} hat bereits die Berechtigung {1} für die Eigenschaft {2}."
+
+    remove:
+      success:
+        removed: "Berechtigung {0} wurde der Gruppe {1} für die Eigenschaft {2} entfernt."
+        description: "Entfernen Sie eine Berechtigung aus einer Zugriff-Gruppe."
+        args:
+          landId: "Der Name des Landes, das die Gruppe besitzt."
+          groupName: "Der Name der Gruppe, der Sie die Berechtigung entfernen möchten."
+          permission: "Die Berechtigung, die Sie der Gruppe entfernen möchten."
+      failure:
+        doesNotExist: "Gruppe {0} hat nicht die Berechtigung {1} für die Eigenschaft {2}."
+
+  flagToggle:
+    success:
+      flagSet: "Sie haben die Flagge {0} auf {1} für das Land {2} gesetzt."
+      description: "Schalten Sie den Wert einer Flagge für ein Land um."
+      args:
+        landId: "Die ID des Landes, für das Sie die Flagge umschalten möchten."
+        flag: "Der Name der Flagge, die Sie umschalten möchten."
+    failure:
+      invalidFlag: "Sie haben eine ungültige Flagge eingegeben!"
+
+  help:
+    success:
+      description: "Zeigen Sie die Hilfeseite für das Plugin an."
+      args:
+        page: "Die Seite, die Sie anzeigen möchten."
+
+  menu:
+    success:
+      description: "Öffnen Sie das Hauptmenü von LandGuard Lite."
+
+  reload:
+    success:
+      description: "Laden Sie die Konfiguration des Plugins neu."
+
+  getAllLands:
+    success:
+      description: "Erhalte eine Liste aller Grundstücke auf dem Server."
+      args:
+        page: "Die Seitennummer, die du anzeigen möchtest."
+
+summaries:
+  landCreation:
+    title: "Land-Erstellung"
+    description: "§7Das Gelände Ihres Landes (§a{0}§7) wurde definiert und ist bereit, erstellt zu werden. Bitte bestätigen Sie die Geländegrenzen."
+
+  landInfo:
+    title: "Land-Informationen"
+    owner: "Besitzer: {0}"
+    world: "Welt: {0}"
+    center: "Mittelpunkt: {0}"
+    area: "Fläche: {0} sb."
+    volume: "Volumen: {0} cb."
+    members: "Mitglieder [{0}]"
+    cloudHover: "§7Klicken Sie, um das Land auf MineSphere zu sehen."
+
+  landDeletion:
+    title: "Land-Löschung"
+    description: "§7Sie sind dabei, das Land §a{0}§7 zu löschen. Sind Sie sicher, dass Sie fortfahren möchten?"
+
+  confirmation:
+    hint: "§7Bitte bestätigen Sie die Operation mit §a{0}§7."
+
+events:
+  landProtection:
+    failure:
+      blockBreak: "Sie dürfen in diesem Land keine Blöcke abbauen."
+      blockPlace: "Sie dürfen in diesem Land keine Blöcke platzieren."
+      blockDamage: "Sie dürfen in diesem Land keine Blöcke beschädigen."
+      blockIgnite: "Sie dürfen in diesem Land keine Blöcke entzünden."
+      interact: "Sie dürfen in diesem Land nicht mit Objekten interagieren."
+      damageFriendly: "Sie dürfen in diesem Land keine freundlichen Mobs beschädigen."
+      damageHostile: "Sie dürfen in diesem Land keine feindlichen Mobs beschädigen."
+      enter: "Sie dürfen dieses Land nicht betreten ({0})."
+      pvp: "Sie dürfen in diesem Land keine Spieler angreifen."
+      ride: "Sie dürfen in diesem Land nicht reiten."
+      vehicleUse: "Sie dürfen in diesem Land keine Fahrzeuge benutzen."
+      vehicleDestroy: "Sie dürfen in diesem Land keine Fahrzeuge zerstören."
+      teleport: "Sie dürfen sich nicht zu diesem Land teleportieren."
+      chestAccess: "Sie dürfen in diesem Land keine Truhen öffnen."
+      bedUse: "Sie dürfen in diesem Land keine Betten benutzen."
+      portalCreation: "Die Erstellung des Portals ist nicht möglich, da es ein geschütztes Land schneiden würde."
+      itemPickup: "Sie dürfen in diesem Land keine Gegenstände aufheben."
+      fertilize: "Sie dürfen in diesem Land nicht düngen."
+    success:
+      enter: "Sie haben {0} betreten."
+      exit: "Sie haben {0} verlassen."
+
+  landCreation:
+    success:
+      positionAdded: "Position erfolgreich hinzugefügt!"
+
+ui:
+  land:
+    title: "§8Grundstücksverwaltung"
+    landOwner: "§aBesitzer: §7{0}"
+    landLocation: "§aStandort: §7{0}"
+    landMembersItem:
+      title: "§aMitglieder"
+      lore: "§7Verwalte die Mitglieder des Grundstücks."
+    landPermissionsItem:
+      title: "§aBerechtigungen"
+      lore: "§7Verwalte Berechtigungen für Zugriffsgruppen."
+    landFlagsItem:
+      title: "§aFlags"
+      lore: "§7Schalte Flags für dein Grundstück ein oder aus."
+    landTeleportItem:
+      title: "§aTeleportieren"
+      lore: "§7Teleportiere dich zum Grundstück."
+    landUpdateNameItem:
+      title: "§aName aktualisieren"
+      lore: "§7Aktualisiere den Namen des Grundstücks."
+    landUpdateDescriptionItem:
+      title: "§aBeschreibung aktualisieren"
+      lore: "§7Aktualisiere die Beschreibung des Grundstücks."
+    landDeleteItem:
+      title: "§aGrundstück löschen"
+      lore:
+        line1: "§7Lösche das Grundstück."
+        line2: "§cDadurch wird dein Grundstück ungeschützt."
+  lands:
+    title: "§8Deine Grundstücke"
+    landRole: "§aRolle: §7{0}"
+    ownerRole: "Besitzer"
+    landLocation: "§aStandort: §7{0}"
+
+  members:
+    title: "§8Mitglieder"
+    memberItem:
+      lore:
+        accessGroup: "§7Rolle: §a{0}"
+        demote: "§a[Rechtsklick] §7um das Mitglied zu befördern."
+        promote: "§a[Linksklick] §7um das Mitglied herabzustufen."
+        remove: "§a[Shift-Klick] §7um das Mitglied zu entfernen."
+        removed: "§cMitglied entfernt"
+        reAdd: "§a[Rechtsklick] §7um das Mitglied erneut hinzuzufügen."
+    memberAddItem:
+      title: "§aMitglied hinzufügen"
+      lore:
+        clickToAdd: "§7Klicke, um ein Mitglied hinzuzufügen."
+
+  permissions:
+    title: "§8{0} Berechtigungen"
+    permissionItem:
+      lore:
+        permissionStatus: "§7Status: {0}"
+        permissionGranted: "§aErteilt"
+        permissionDenied: "§cVerweigert"
+        clickToggle: "§7Klicke, um die Berechtigung umzuschalten."
+
+  flags:
+    title: "§8Flags"
+    flagItem:
+      lore:
+        flagStatus: "§7Status: {0}"
+        flagEnabled: "§aAktiviert"
+        flagDisabled: "§cDeaktiviert"
+        flagUnknown: "§7Unbekannt"
+        clickToggle: "§7Klicke, um die Einstellung zu ändern."
+
+  accessGroups:
+    title: "§8Zugriffsgruppen"
+    accessGroupItem:
+      lore:
+        clickToManage: "§7Klicke, um die Zugriffsgruppe zu verwalten."
+
+  pages:
+    previous:
+      title: "§aVorherige Seite"
+      disabled: "§cDu kannst nicht weiter zurückgehen"
+    next:
+      title: "§aNächste Seite"
+      disabled: "§cDu kannst nicht weiter vorwärtsgehen"
+    back:
+      title: "§aZurück"
+      description: "§7Zurück zum vorherigen Menü."
+    afterPage: "§7Gehe zu Seite {0} von {1}"
+
+interaction:
+  help: "Für jeden Schritt geben Sie Ihre Eingabe im Chat ein!"
+  cancel: "Sie können diese Interaktion jederzeit mit {0} abbrechen."
+  invalidInput: "Ungültige Eingabe. Bitte versuchen Sie es erneut."
+
+  landCreation:
+    title: "Land-Erstellung"
+    description: "Der Land-Erstellungsprozess wurde gestartet. Bitte folgen Sie den Anweisungen, um Ihr Land zu erstellen."
+    cancel: "Die Land-Erstellung wurde abgebrochen."
+    prompt:
+      name: "Geben Sie einen Namen für Ihr Land ein."
+      nameHint: "Der Name Ihres Landes. Stellen Sie sicher, dass er zwischen 2 und 55 Zeichen hat."
+      description: "Geben Sie eine Beschreibung für Ihr Land ein."
+      descriptionHint: "Die Beschreibung Ihres Landes. Stellen Sie sicher, dass sie höchstens 220 Zeichen hat."
+
+  landRenaming:
+    title: "Land Umbenennung"
+    description: "Sie sind dabei, das Land {0} umzubenennen."
+    cancel: "Die Land-Umbenennung wurde abgebrochen."
+    prompt:
+      name: "Geben Sie einen neuen Namen für Ihr Land ein."
+      nameHint: "Der neue Name Ihres Landes. Stellen Sie sicher, dass er zwischen 2 und 55 Zeichen hat."
+
+  landDescriptionUpdate:
+    title: "Land-Beschreibungsaktualisierung"
+    description: "Sie sind dabei, die Beschreibung des Landes {0} zu aktualisieren."
+    cancel: "Die Aktualisierung der Landbeschreibung wurde abgebrochen."
+    prompt:
+      description: "Geben Sie eine neue Beschreibung für Ihr Land ein."
+      descriptionHint: "Die neue Beschreibung Ihres Landes. Stellen Sie sicher, dass sie höchstens 220 Zeichen hat."
+
+  memberAddition:
+    title: "Mitglied hinzufügen"
+    description: "Du bist dabei, ein Mitglied zum Grundstück {0} hinzuzufügen."
+    cancel: "Das Hinzufügen des Mitglieds wurde abgebrochen."
+    prompt:
+      playerName: "Gib den Namen des Spielers ein, den du hinzufügen möchtest."
+
+placeholders:
+  boolean:
+    true: "§aJa"
+    false: "§cNein"
+
+items:
+  landCreationTool:
+    name: "§9Land-Erstellungswerkzeug"
+    tip: "§a[Rechtsklick] §7um die Ecken zu markieren."

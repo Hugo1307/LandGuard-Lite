@@ -1,0 +1,426 @@
+commands:
+  success:
+    configReloaded: "تم إعادة تحميل الإعدادات بنجاح."
+    clickToSuggestCommand: "انقر لإضافة الأمر إلى الدردشة."
+  failure:
+    playerOnly: "يمكن تنفيذ هذا الأمر فقط بواسطة لاعب."
+    invalidArguments: "تم تقديم وسيطات غير صحيحة - §e{0} §7في الموقع §e{1}§7."
+    noPermission: "ليس لديك إذن لتنفيذ هذا الأمر."
+    playerNotFound: "اللاعب المحدد غير موجود."
+    landNotFound: "الأرض {0} غير موجودة."
+    clickToSuggestCommand: "انقر لاقتراح الأمر."
+    notEnoughMoney: "ليس لديك ما يكفي من المال. تحتاج إلى {0} لتنفيذ هذه العملية."
+    forbiddenOperation: "ليس مسموحًا لك بالقيام بذلك."
+    unknownError: "حدث خطأ أثناء معالجة هذه العملية. يرجى المحاولة مرة أخرى..."
+    noLandsFound: "لم يتم العثور على أي أراضي."
+
+  landCreation:
+    success:
+      started: "تم بدء عملية إنشاء الأرض! يرجى استخدام §aأداة إنشاء الأرض §7لتحديد الحد الأدنى والأقصى لمواضع الأرض."
+      confirmed: "تم تأكيد إنشاء الأرض بنجاح."
+      description: "إنشاء أرض جديدة."
+    failure:
+      twoPositionsRequired: "مطلوب تحديد موضعين لإتمام إنشاء الأرض. يرجى تحديد المواضع."
+      intersectsExistingLand: "الأرض التي تحاول إنشاؤها تتقاطع مع أرض موجودة."
+      maxLandsReached: "لقد وصلت إلى الحد الأقصى لعدد الأراضي التي يمكنك امتلاكها."
+      areaExceedsLimits: "مساحة الأرض تتجاوز الحد الأقصى."
+      areaBelowLimits: "مساحة الأرض أقل من الحد الأدنى."
+      notStarted: "لم تبدأ عملية إنشاء الأرض بعد."
+      positionsCleared: "تم مسح مواضع الأرض. يرجى تحديد المواضع مرة أخرى أو إلغاء إنشاء الأرض."
+
+  landCancel:
+    success:
+      canceled: "تم إلغاء إنشاء الأرض بنجاح."
+      description: "إلغاء إنشاء أرض جديدة."
+
+  landDeletion:
+    success:
+      deleted: "تم حذف الأرض {0} بنجاح."
+      description: "حذف الأرض."
+      args:
+        landId: "معرف الأرض التي تريد حذفها."
+    failure:
+      confirmationFailed: "لم تتمكن من حذف الأرض؛ فشلت عملية التأكيد."
+
+  landExpansion:
+    success:
+      expanded: "تم توسيع الأرض {0} بنجاح بمقدار {1} صف(وف) نحو {2}."
+      description: "توسيع أرض."
+      args:
+        landId: "معرف الأرض التي تريد توسيعها."
+        direction: "الاتجاه الذي تريد التوسيع نحوه."
+        rows: "عدد الصفوف التي تريد توسيعها."
+    failure:
+      unknownDirection: "تعذر التوسيع إلى اتجاه غير معروف ({0})."
+      intersectsLand: "تعذر التوسيع؛ سيتقاطع مع أرض موجودة."
+      exceedsMaxSize: "تعذر التوسيع؛ سيتجاوز الحد الأقصى لحجم الأرض."
+      exceedsWorldSize: "تعذر التوسيع؛ سيتجاوز حجم العالم."
+      canceled: "تم إلغاء توسيع الأرض بواسطة إضافة طرف ثالث."
+      noPermission: "ليس لديك إذن لتوسيع هذه الأرض."
+
+  landRenaming:
+    success:
+      renamed: "تم تغيير اسم الأرض §a{0} §7إلى §a{1}§7 بنجاح."
+      description: "إعادة تسمية الأرض."
+      args:
+        landId: "معرف الأرض التي تريد إعادة تسميتها."
+        newName: "الاسم الجديد للأرض. تأكد أنه يتراوح بين 2 و 55 حرفًا."
+    failure:
+      noPermission: "ليس لديك إذن لإعادة تسمية هذه الأرض."
+
+  landRestore:
+    success:
+      restored: "تم استعادة الأرض §a{0} §7بنجاح باستخدام النسخة الاحتياطية السحابية."
+      description: "استعد أرضًا باستخدام النسخة الاحتياطية السحابية الخاصة بها."
+      args:
+        landId: "معرّف الأرض التي تريد استعادتها."
+    failure:
+      noPermission: "ليست لديك صلاحية لاستعادة هذه الأرض."
+      noBackup: "لا توجد نسخة احتياطية متاحة لهذه الأرض."
+      networkError: "حدث خطأ في الشبكة أثناء استرداد الأرض من السحابة. يرجى المحاولة لاحقًا."
+
+  landDescription:
+    success:
+      updated: "تم تحديث وصف الأرض §a{0} §7بنجاح."
+      description: "تحديث وصف الأرض."
+      args:
+        landId: "معرف الأرض التي تريد تحديث وصفها."
+        newDescription: "الوصف الجديد للأرض."
+    failure:
+      noPermission: "ليس لديك إذن لتحديث وصف هذه الأرض."
+
+  landTeleport:
+    success:
+      description: "التنقل إلى الأرض."
+      args:
+        landId: "معرف الأرض التي تريد الانتقال إليها."
+      waiting:
+        title: "§6جارٍ التنقل..."
+        description: "§7جارٍ التنقل في §a{0} §7ثوانٍ"
+      teleported:
+        title: "§6تم التنقل!"
+        description: "§7تم نقلك إلى §a{0}"
+    failure:
+      noPermission: "ليس لديك إذن للتنقل إلى هذه الأرض."
+      noSafeLocation: "غير قادر على العثور على مكان آمن للانتقال إليه."
+
+  landPreview:
+    success:
+      started: "تم بدء معاينة الأرض. يمكنك الآن رؤية حدود الأرض!"
+      description: "تحقق من حدود قطعة أرض."
+      args:
+        landId: "معرّف الأرض التي تريد معاينتها."
+    failure:
+      forbidden: "غير مسموح لك بمعاينة هذه الأرض."
+
+  confirmation:
+    success:
+      description: "أمر لتأكيد العمليات في الإضافة."
+    failure:
+      noConfirmationPending: "لا يوجد تأكيد قيد الانتظار لمعالجته."
+
+  memberAddition:
+    success:
+      memberAdded: "تم إضافة اللاعب {0} إلى الأرض مع الدور {1}."
+      addedToLand: "تم إضافتك إلى الأرض {0}."
+      description: "إضافة لاعب إلى الأرض."
+      args:
+        landId: "معرف الأرض التي تريد إضافة اللاعب إليها."
+        playerName: "اسم اللاعب الذي تريد إضافته."
+    failure:
+      alreadyMember: "اللاعب {0} هو بالفعل عضو في الأرض."
+      noPermission: "ليس لديك إذن لإضافة لاعبين إلى هذه الأرض."
+
+  memberRemoval:
+    success:
+      memberRemoved: "تم إزالة اللاعب {0} من الأرض."
+      removedFromLand: "تمت إزالتك من الأرض {0}."
+      description: "إزالة لاعب من الأرض."
+      args:
+        landId: "معرف الأرض التي تريد إزالة اللاعب منها."
+        playerName: "اسم اللاعب الذي تريد إزالته."
+    failure:
+      notMember: "اللاعب {0} ليس عضوًا في الأرض."
+      noPermission: "ليس لديك إذن لإزالة اللاعبين من هذه الأرض."
+
+  memberPromotion:
+    success:
+      memberPromoted: "تم ترقية اللاعب {0} إلى الدور {1}."
+      promotedInLand: "تمت ترقيتك إلى الدور {0} في الأرض {1}."
+      description: "ترقية لاعب في الأرض."
+      args:
+        landId: "معرف الأرض التي تريد ترقية اللاعب فيها."
+        playerName: "اسم اللاعب الذي تريد ترقيته."
+    failure:
+      notMember: "اللاعب {0} ليس عضوًا في الأرض."
+      cannotPromote: "اللاعب {0} هو بالفعل في أعلى دور."
+      noPermission: "ليس لديك إذن لترقية اللاعبين في هذه الأرض."
+
+  memberDemotion:
+    success:
+      memberDemoted: "تم تنزيل اللاعب {0} إلى الدور {1}."
+      demotedInLand: "تمت خفض رتبتك إلى الدور {0} في الأرض {1}."
+      description: "خفض رتبة لاعب في الأرض."
+      args:
+        landId: "معرف الأرض التي تريد خفض رتبة اللاعب فيها."
+        playerName: "اسم اللاعب الذي تريد خفض رتبة."
+    failure:
+      notMember: "اللاعب {0} ليس عضوًا في الأرض."
+      cannotDemote: "اللاعب {0} هو بالفعل في أدنى دور."
+      noPermission: "ليس لديك إذن لخفض رتبة اللاعبين في هذه الأرض."
+
+  landInfo:
+    success:
+      description: "عرض معلومات عن الأرض."
+      args:
+        landId: "معرف الأرض التي تريد عرض معلومات عنها."
+    failure:
+      notInLand: "أنت لست في أرض."
+      noPermission: "ليس لديك إذن لعرض معلومات الأرض."
+
+  landsInfo:
+    success:
+      description: "عرض معلومات عن جميع أراضيك."
+      args:
+        playerName: "اسم اللاعب الذي تريد عرض معلومات أراضيه."
+        page: "رقم الصفحة التي تريد عرضها."
+
+  groups:
+    failure:
+      unknownGroup: "المجموعة {0} غير موجودة."
+      invalidPermission: "لقد استخدمت إذن وصول غير صالح!"
+    add:
+      success:
+        added: "تم إضافة إذن {0} إلى المجموعة {1} للخاصية {2}."
+        description: "إضافة إذن إلى مجموعة وصول."
+        args:
+          landId: "معرف الأرض التي تمتلك المجموعة."
+          groupName: "اسم المجموعة التي تريد إضافة الإذن إليها."
+          permission: "الإذن الذي تريد إضافته إلى المجموعة."
+      failure:
+        alreadyExists: "المجموعة {0} لديها بالفعل الإذن {1} للخاصية {2}."
+    remove:
+      success:
+        removed: "تم إزالة الإذن {0} من المجموعة {1} للخاصية {2}."
+        description: "إزالة إذن من مجموعة وصول."
+        args:
+          landId: "اسم الأرض التي تمتلك المجموعة."
+          groupName: "اسم المجموعة التي تريد إزالة الإذن منها."
+          permission: "الإذن الذي تريد إزالته من المجموعة."
+      failure:
+        doesNotExist: "المجموعة {0} ليس لديها الإذن {1} للخاصية {2}."
+
+  flagToggle:
+    success:
+      flagSet: "لقد قمت بتعيين العلم {0} كـ {1} للأرض {2}."
+      description: "تغيير قيمة العلم لأرض."
+      args:
+        landId: "معرف الأرض التي تريد تغيير العلم لها."
+        flag: "اسم العلم الذي تريد تغييره."
+    failure:
+      invalidFlag: "لقد أدخلت علمًا غير صالح!"
+
+  help:
+    success:
+      description: "عرض صفحة المساعدة للإضافة."
+      args:
+        page: "رقم الصفحة التي تريد عرضها."
+
+  menu:
+    success:
+      description: "فتح القائمة الرئيسية لـ LandGuard Lite."
+
+  reload:
+    success:
+      description: "إعادة تحميل إعدادات الإضافة."
+
+  getAllLands:
+    success:
+      description: "احصل على قائمة بجميع الأراضي في الخادم."
+      args:
+        page: "رقم الصفحة التي تريد عرضها."
+
+summaries:
+  landCreation:
+    title: "إنشاء الأرض"
+    description: "§7تم تحديد تضاريس أرضك (§a{0}§7) وهي جاهزة للإتمام. يرجى تأكيد حدود الأرض."
+
+  landInfo:
+    title: "معلومات الأرض"
+    owner: "المالك: {0}"
+    world: "العالم: {0}"
+    center: "المركز: {0}"
+    area: "المساحة: {0} sb."
+    volume: "الحجم: {0} cb."
+    members: "الأعضاء [{0}]"
+    cloudHover: "§7انقر لعرض الأرض على MineSphere."
+
+  landDeletion:
+    title: "حذف الأرض"
+    description: "§7أنت على وشك حذف الأرض §a{0}§7. هل أنت متأكد من أنك تريد المتابعة؟"
+
+  confirmation:
+    hint: "§7يرجى تأكيد العملية باستخدام §a{0}§7."
+
+events:
+  landProtection:
+    failure:
+      blockBreak: "لا يُسمح لك بكسر الكتل في هذه الأرض."
+      blockPlace: "لا يُسمح لك بوضع الكتل في هذه الأرض."
+      blockDamage: "لا يُسمح لك بتدمير الكتل في هذه الأرض."
+      blockIgnite: "لا يُسمح لك بإشعال الكتل في هذه الأرض."
+      interact: "لا يُسمح لك بالتفاعل مع الأشياء في هذه الأرض."
+      damageFriendly: "لا يُسمح لك بإلحاق الضرر بالكائنات الودية في هذه الأرض."
+      damageHostile: "لا يُسمح لك بإلحاق الضرر بالكائنات المعادية في هذه الأرض."
+      enter: "لا يُسمح لك بدخول هذه الأرض ({0})."
+      pvp: "لا يُسمح لك بمهاجمة اللاعبين في هذه الأرض."
+      ride: "لا يُسمح لك بالركوب في هذه الأرض."
+      vehicleUse: "لا يُسمح لك باستخدام المركبات في هذه الأرض."
+      vehicleDestroy: "لا يُسمح لك بتدمير المركبات في هذه الأرض."
+      teleport: "لا يُسمح لك بالتنقل إلى تلك الأرض."
+      chestAccess: "لا يُسمح لك بالوصول إلى الصناديق في هذه الأرض."
+      bedUse: "لا يُسمح لك باستخدام الأسرة في هذه الأرض."
+      portalCreation: "لا يمكن إنشاء البوابة لأنها ستتقاطع مع أرض محمية."
+      itemPickup: "لا يُسمح لك بجمع العناصر في هذه الأرض."
+      fertilize: "لا يُسمح لك بالسماد في هذه الأرض."
+    success:
+      enter: "لقد دخلت في {0}."
+      exit: "لقد خرجت من {0}."
+
+  landCreation:
+    success:
+      positionAdded: "تم إضافة الموضع بنجاح!"
+
+ui:
+  land:
+    title: "§8إدارة الأرض"
+    landOwner: "§aالمالك: §7{0}"
+    landLocation: "§aالموقع: §7{0}"
+    landMembersItem:
+      title: "§aالأعضاء"
+      lore: "§7إدارة أعضاء الأرض."
+    landPermissionsItem:
+      title: "§aالصلاحيات"
+      lore: "§7إدارة صلاحيات مجموعات الوصول."
+    landFlagsItem:
+      title: "§aالأعلام"
+      lore: "§7تبديل الأعلام لأرضك."
+    landTeleportItem:
+      title: "§aالانتقال"
+      lore: "§7الانتقال إلى الأرض."
+    landUpdateNameItem:
+      title: "§aتحديث الاسم"
+      lore: "§7تحديث اسم الأرض."
+    landUpdateDescriptionItem:
+      title: "§aتحديث الوصف"
+      lore: "§7تحديث وصف الأرض."
+    landDeleteItem:
+      title: "§aحذف الأرض"
+      lore:
+        line1: "§7حذف الأرض."
+        line2: "§cسيترك هذا أرضك غير محمية."
+  lands:
+    title: "§8أراضيك"
+    landRole: "§aالدور: §7{0}"
+    ownerRole: "المالك"
+    landLocation: "§aالموقع: §7{0}"
+
+  members:
+    title: "§8الأعضاء"
+    memberItem:
+      lore:
+        accessGroup: "§7الدور: §a{0}"
+        demote: "§a[زر يمين] §7لترقية العضو."
+        promote: "§a[زر يسار] §7لتخفيض رتبة العضو."
+        remove: "§a[Shift + زر] §7لإزالة العضو."
+        removed: "§cتمت إزالة العضو"
+        reAdd: "§a[زر يمين] §7لإعادة إضافة العضو."
+    memberAddItem:
+      title: "§aإضافة عضو"
+      lore:
+        clickToAdd: "§7انقر لإضافة عضو."
+
+  permissions:
+    title: "§8صلاحيات {0}"
+    permissionItem:
+      lore:
+        permissionStatus: "§7الحالة: {0}"
+        permissionGranted: "§aمسموح"
+        permissionDenied: "§cمرفوض"
+        clickToggle: "§7انقر لتبديل الصلاحية."
+
+  flags:
+    title: "§8الأعلام"
+    flagItem:
+      lore:
+        flagStatus: "§7الحالة: {0}"
+        flagEnabled: "§aمفعل"
+        flagDisabled: "§cمعطل"
+        flagUnknown: "§7غير معروف"
+        clickToggle: "§7انقر لتبديل الإعداد."
+
+  accessGroups:
+    title: "§8مجموعات الوصول"
+    accessGroupItem:
+      lore:
+        clickToManage: "§7انقر لإدارة مجموعة الوصول."
+
+  pages:
+    previous:
+      title: "§aالصفحة السابقة"
+      disabled: "§cلا يمكنك الرجوع أكثر"
+    next:
+      title: "§aالصفحة التالية"
+      disabled: "§cلا يمكنك التقدم أكثر"
+    back:
+      title: "§aعودة"
+      description: "§7الرجوع إلى القائمة السابقة."
+    afterPage: "§7انتقل إلى الصفحة {0} من {1}"
+
+interaction:
+  help: "لكل خطوة، اكتب مدخلاتك في الدردشة!"
+  cancel: "يمكنك إلغاء هذه التفاعل في أي وقت باستخدام {0}."
+  invalidInput: "إدخال غير صالح. يرجى المحاولة مرة أخرى."
+
+  landCreation:
+    title: "إنشاء الأرض"
+    description: "تم بدء عملية إنشاء الأرض. يرجى اتباع التعليمات لإنشاء أرضك."
+    cancel: "تم إلغاء إنشاء الأرض."
+    prompt:
+      name: "قدم اسمًا لأرضك."
+      nameHint: "اسم أرضك. تأكد من أنه يحتوي على بين 2 و 55 حرفًا."
+      description: "قدم وصفًا لأرضك."
+      descriptionHint: "وصف أرضك. تأكد من أنه يحتوي على 220 حرفًا كحد أقصى."
+
+  landRenaming:
+    title: "إعادة تسمية الأرض"
+    description: "أنت على وشك إعادة تسمية الأرض {0}."
+    cancel: "تم إلغاء إعادة تسمية الأرض."
+    prompt:
+      name: "قدم اسمًا جديدًا لأرضك."
+      nameHint: "الاسم الجديد لأرضك. تأكد من أنه يحتوي على بين 2 و 55 حرفًا."
+
+  landDescriptionUpdate:
+    title: "تحديث وصف الأرض"
+    description: "أنت على وشك تحديث وصف الأرض {0}."
+    cancel: "تم إلغاء تحديث وصف الأرض."
+    prompt:
+      description: "قدم وصفًا جديدًا لأرضك."
+      descriptionHint: "الوصف الجديد لأرضك. تأكد من أنه يحتوي على 220 حرفًا كحد أقصى."
+
+  memberAddition:
+    title: "إضافة عضو"
+    description: "أنت على وشك إضافة عضو إلى الأرض {0}."
+    cancel: "تم إلغاء إضافة العضو."
+    prompt:
+      playerName: "أدخل اسم اللاعب الذي تريد إضافته."
+
+placeholders:
+  boolean:
+    true: "§aنعم"
+    false: "§cلا"
+
+items:
+  landCreationTool:
+    name: "§9أداة إنشاء الأرض"
+    tip: "§a[انقر بالزر الأيمن] §7لتحديد الزوايا."

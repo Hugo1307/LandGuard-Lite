@@ -1,0 +1,426 @@
+commands:
+  success:
+    configReloaded: "The configuration has been successfully reloaded."
+    clickToSuggestCommand: "Click to add command to chat."
+  failure:
+    playerOnly: "This command can only be executed by a player."
+    invalidArguments: "Incorrect arguments were provided - §e{0} §7at position §e{1}§7."
+    noPermission: "You do not have permission to execute this command."
+    playerNotFound: "The player specified was not found."
+    landNotFound: "The land {0} was not found."
+    clickToSuggestCommand: "Click to suggest command."
+    notEnoughMoney: "You do not have enough money. You need {0} to perform this operation."
+    forbiddenOperation: "You are not allowed to do that."
+    unknownError: "An error occurred while processing this operation. Please try again..."
+    noLandsFound: "No lands found."
+
+  landCreation:
+    success:
+      started: "Land creation process started! Please use the §aLand Creation Tool §7to set your land's minimum and maximum positions."
+      confirmed: "Land creation has been successfully confirmed."
+      description: "Create a new land."
+    failure:
+      twoPositionsRequired: "Two positions are required to complete land creation. Please mark both positions."
+      intersectsExistingLand: "The land you are trying to create intersects with an existing land."
+      maxLandsReached: "You have reached the maximum number of lands you can own."
+      areaExceedsLimits: "The land area exceeds the maximum limit."
+      areaBelowLimits: "The land area is below the minimum limit."
+      notStarted: "The land creation process has not been started yet."
+      positionsCleared: "The land positions have been cleared. Please mark the positions again or cancel the land creation."
+
+  landCancel:
+    success:
+      canceled: "Land creation has been successfully canceled."
+      description: "Cancel the creation of a new land."
+
+  landDeletion:
+    success:
+      deleted: "Land {0} has been successfully deleted."
+      description: "Delete a land."
+      args:
+        landId: "The id of the land you want to delete."
+    failure:
+      confirmationFailed: "Unable to delete the land; the confirmation failed."
+
+  landExpansion:
+    success:
+      expanded: "Land {0} has been successfully expanded {1} row(s) towards {2}."
+      description: "Expand a land."
+      args:
+        landId: "The id of the land you want to expand."
+        direction: "The direction you want to expand towards."
+        rows: "The number of rows you want to expand."
+    failure:
+      unknownDirection: "Unable to expand to unknown direction ({0})."
+      intersectsLand: "Unable to expand; it would intersect an existing land."
+      exceedsMaxSize: "Unable to expand; it would exceed the maximum size of a land."
+      exceedsWorldSize: "Unable to expand; it would exceed the world size."
+      canceled: "Land expansion has been canceled by a 3rd party addon."
+      noPermission: "You have no permission to expand this land."
+
+  landRenaming:
+    success:
+      renamed: "Land §a{0} §7has been successfully renamed to §a{1}§7."
+      description: "Rename a land."
+      args:
+        landId: "The id of the land you want to rename."
+        newName: "The new name of the land. Ensure it has between 2 and 55 characters."
+    failure:
+      noPermission: "You have no permission to rename this land."
+
+  landRestore:
+    success:
+      restored: "Land §a{0} §7has been successfully restored using the cloud backup."
+      description: "Restore a land using its cloud backup."
+      args:
+        landId: "The id of the land you want to restore."
+    failure:
+      noPermission: "You have no permission to restore this land."
+      noBackup: "There is no backup available for this land."
+      networkError: "A network error occurred while obtaining the land from the cloud. Please try again later."
+
+  landDescription:
+    success:
+      updated: "Land §a{0} §7description has been successfully updated."
+      description: "Update the description of a land."
+      args:
+        landId: "The id of the land you want to update."
+        newDescription: "The new description of the land."
+    failure:
+      noPermission: "You have no permission to update the description of this land."
+
+  landTeleport:
+    success:
+      description: "Teleport to a land."
+      args:
+        landId: "The id of the land you want to teleport to."
+      waiting:
+        title: "§6Teleporting..."
+        description: "§7Teleporting in §a{0} §7seconds"
+      teleported:
+        title: "§6Teleported!"
+        description: "§7You have been teleported to §a{0}"
+    failure:
+      noPermission: "You have no permission to teleport to this land."
+      noSafeLocation: "Unable to find a safe location to teleport to."
+
+  landPreview:
+    success:
+      started: "The land preview has started. You can now see the boundaries of the land!"
+      description: "Check the boundaries of a land."
+      args:
+        landId: "The id of the land you want to preview."
+    failure:
+      forbidden: "You are not allowed to preview this land."
+
+  confirmation:
+    success:
+      description: "Command to confirm operations in the plugin."
+    failure:
+      noConfirmationPending: "There is no pending confirmation to process."
+
+  memberAddition:
+    success:
+      memberAdded: "Player {0} has been added to the land with role {1}."
+      addedToLand: "You have been added to the land {0}."
+      description: "Add a player to the land."
+      args:
+        landId: "The id of the land you want to add the player to."
+        playerName: "The name of the player you want to add."
+    failure:
+      alreadyMember: "Player {0} is already a member of the land."
+      noPermission: "You do not have permission to add players to this land."
+
+  memberRemoval:
+    success:
+      memberRemoved: "Player {0} has been removed from the land."
+      removedFromLand: "You have been removed from the land {0}."
+      description: "Remove a player from the land."
+      args:
+        landId: "The id of the land you want to remove the player from."
+        playerName: "The name of the player you want to remove."
+    failure:
+      notMember: "Player {0} is not a member of the land."
+      noPermission: "You do not have permission to remove players from this land."
+
+  memberPromotion:
+    success:
+      memberPromoted: "Player {0} has been promoted to the role of {1}."
+      promotedInLand: "You have been promoted to the role {0} in the land {1}."
+      description: "Promote a player in the land."
+      args:
+        landId: "The id of the land you want to promote the player in."
+        playerName: "The name of the player you want to promote."
+    failure:
+      notMember: "Player {0} is not a member of the land."
+      cannotPromote: "The player {0} is already at the maximum role."
+      noPermission: "You do not have permission to promote players in this land."
+
+  memberDemotion:
+    success:
+      memberDemoted: "Player {0} has been demoted to the role of {1}."
+      demotedInLand: "You have been demoted to the role {0} in the land {1}."
+      description: "Demote a player in the land."
+      args:
+        landId: "The id of the land you want to demote the player in."
+        playerName: "The name of the player you want to demote."
+    failure:
+      notMember: "Player {0} is not a member of the land."
+      cannotDemote: "The player {0} is already at the minimum role."
+      noPermission: "You do not have permission to demote players in this land."
+
+  landInfo:
+    success:
+      description: "View information about a land."
+      args:
+          landId: "The id of the land you want to view information about."
+    failure:
+      notInLand: "You are not in a land."
+      noPermission: "You do not have permission to view land information."
+
+  landsInfo:
+    success:
+      description: "View information about all your lands."
+      args:
+        playerName: "The name of the player whose lands you want to view."
+        page: "The page number you want to view."
+
+  groups:
+    failure:
+      unknownGroup: "The group {0} does not exist."
+      invalidPermission: "You have used an invalid access permission!"
+    add:
+      success:
+        added: "Permission {0} added to group {1} for property {2}."
+        description: "Add a permission to an access group."
+        args:
+          landId: "The id of the land that owns the group."
+          groupName: "The name of the group you want to add the permission to."
+          permission: "The permission you want to add to the group."
+      failure:
+        alreadyExists: "Group {0} already has permission {1} for property {2}."
+    remove:
+      success:
+        removed: "Permission {0} removed from group {1} for property {2}."
+        description: "Remove a permission from an access group."
+        args:
+          landId: "The name of the land that owns the group."
+          groupName: "The name of the group you want to remove the permission from."
+          permission: "The permission you want to remove from the group."
+      failure:
+        doesNotExist: "Group {0} does not have permission {1} for property {2}."
+
+  flagToggle:
+    success:
+      flagSet: "You have set the flag {0} as {1} for land {2}."
+      description: "Toggle a flag's value for a land."
+      args:
+        landId: "The id of the land you want to toggle the flag for."
+        flag: "The name of the flag you want to toggle."
+    failure:
+      invalidFlag: "You have inserted an invalid flag!"
+
+  help:
+    success:
+      description: "View the help page for the plugin."
+      args:
+        page: "The page number you want to view."
+
+  menu:
+    success:
+      description: "Open the LandGuard Lite main menu."
+
+  reload:
+    success:
+      description: "Reload the plugin's configuration."
+
+  getAllLands:
+    success:
+      description: "Get a list of all lands in the server."
+      args:
+        page: "The page number you want to view."
+
+summaries:
+  landCreation:
+    title: "Land Creation"
+    description: "§7The terrain of your land (§a{0}§7) was defined and is ready to be created. Please confirm the terrain boundaries."
+
+  landInfo:
+    title: "Land Information"
+    owner: "Owner: {0}"
+    world: "World: {0}"
+    center: "Center: {0}"
+    area: "Area: {0} sb."
+    volume: "Volume: {0} cb."
+    members: "Members [{0}]"
+    cloudHover: "§7Click to view the land on MineSphere."
+
+  landDeletion:
+    title: "Land Deletion"
+    description: "§7You are about to delete the land §a{0}§7. Are you sure you want to proceed?"
+
+  confirmation:
+    hint: "§7Please confirm the operation using §a{0}§7."
+
+events:
+  landProtection:
+    failure:
+      blockBreak: "You are not allowed to break blocks in this land."
+      blockPlace: "You are not allowed to place blocks in this land."
+      blockDamage: "You are not allowed to damage blocks in this land."
+      blockIgnite: "You are not allowed to ignite blocks in this land."
+      interact: "You are not allowed to interact with objects in this land."
+      damageFriendly: "You are not allowed to damage friendly mobs in this land."
+      damageHostile: "You are not allowed to damage hostile mobs in this land."
+      enter: "You are not allowed to enter this land ({0})."
+      pvp: "You are not allowed to attack players in this land."
+      ride: "You are not allowed to ride in this land."
+      vehicleUse: "You are not allowed to use vehicles in this land."
+      vehicleDestroy: "You are not allowed to destroy vehicles in this land."
+      teleport: "You are not allowed to teleport to that land."
+      chestAccess: "You are not allowed to access chests in this land."
+      bedUse: "You are not allowed to use beds in this land."
+      portalCreation: "The portal creation is not possible as it would intersect a protected land."
+      itemPickup: "You are not allowed to pick up items in this land."
+      fertilize: "You are not allowed to fertilize in this land."
+    success:
+      enter: "You have entered in {0}."
+      exit: "You have exited from {0}."
+
+  landCreation:
+    success:
+      positionAdded: "Position successfully added!"
+
+ui:
+  land:
+    title: "§8Land Management"
+    landOwner: "§aOwner: §7{0}"
+    landLocation: "§aLocation: §7{0}"
+    landMembersItem:
+      title: "§aMembers"
+      lore: "§7Manage land members."
+    landPermissionsItem:
+      title: "§aPermissions"
+      lore: "§7Manage permissions for access groups."
+    landFlagsItem:
+      title: "§aFlags"
+      lore: "§7Toggle flags for your land."
+    landTeleportItem:
+      title: "§aTeleport"
+      lore: "§7Teleport to the land."
+    landUpdateNameItem:
+      title: "§aUpdate Name"
+      lore: "§7Update the land name."
+    landUpdateDescriptionItem:
+      title: "§aUpdate Description"
+      lore: "§7Update the land description."
+    landDeleteItem:
+      title: "§aDelete Land"
+      lore:
+        line1: "§7Delete the land."
+        line2: "§cThis will leave your land unprotected."
+  lands:
+    title: "§8Your Lands"
+    landRole: "§aRole: §7{0}"
+    ownerRole: "Owner"
+    landLocation: "§aLocation: §7{0}"
+
+  members:
+    title: "§8Members"
+    memberItem:
+      lore:
+        accessGroup: "§7Role: §a{0}"
+        demote: "§a[Right-Click] §7to promote member."
+        promote: "§a[Left-Click] §7to demote member."
+        remove: "§a[Shift-Click] §7to remove member."
+        removed: "§cMember removed"
+        reAdd: "§a[Right-Click] §7to re-add member."
+    memberAddItem:
+      title: "§aAdd Member"
+      lore:
+        clickToAdd: "§7Click to add a member."
+
+  permissions:
+    title: "§8{0} Permissions"
+    permissionItem:
+      lore:
+        permissionStatus: "§7Status: {0}"
+        permissionGranted: "§aGranted"
+        permissionDenied: "§cDenied"
+        clickToggle: "§7Click to toggle permission."
+
+  flags:
+    title: "§8Flags"
+    flagItem:
+      lore:
+        flagStatus: "§7Status: {0}"
+        flagEnabled: "§aEnabled"
+        flagDisabled: "§cDisabled"
+        flagUnknown: "§7Unknown"
+        clickToggle: "§7Click to toggle permission."
+
+  accessGroups:
+    title: "§8Access Groups"
+    accessGroupItem:
+      lore:
+        clickToManage: "§7Click to manage the access group."
+
+  pages:
+    previous:
+      title: "§aPrevious Page"
+      disabled: "§cYou can't go further back"
+    next:
+      title: "§aNext Page"
+      disabled: "§cYou can't go further forward"
+    back:
+      title: "§aBack"
+      description: "§7Go back to the previous menu."
+    afterPage: "§7Go to Page {0} of {1}"
+
+interaction:
+  help: "For each step, write your input in the chat!"
+  cancel: "You can cancel this interaction at any time typing {0}."
+  invalidInput: "Invalid input. Please try again."
+
+  landCreation:
+    title: "Land Creation"
+    description: "The land creation process has started. Please follow the instructions to create your land."
+    cancel: "Land creation has been canceled."
+    prompt:
+      name: "Provide a name for your land."
+      nameHint: "The name of your land. Ensure it has between 2 and 55 characters."
+      description: "Provide a description for your land."
+      descriptionHint: "The description of your land. Ensure it has, at most, 220 characters."
+
+  landRenaming:
+    title: "Land Renaming"
+    description: "You are about to rename the land {0}."
+    cancel: "Land renaming has been canceled."
+    prompt:
+      name: "Provide a new name for your land."
+      nameHint: "The new name of your land. Ensure it has between 2 and 55 characters."
+
+  landDescriptionUpdate:
+    title: "Land Description Update"
+    description: "You are about to update the description of the land {0}."
+    cancel: "Land description update has been canceled."
+    prompt:
+      description: "Provide a new description for your land."
+      descriptionHint: "The new description of your land. Ensure it has, at most, 220 characters."
+
+  memberAddition:
+    title: "Member Addition"
+    description: "You are about to add a member to the land {0}."
+    cancel: "Member addition has been canceled."
+    prompt:
+      playerName: "Provide the name of the player you want to add."
+
+placeholders:
+  boolean:
+    true: "§aYes"
+    false: "§cNo"
+
+items:
+  landCreationTool:
+    name: "§9Land Creation Tool"
+    tip: "§a[Right-click] §7to mark the corners."
